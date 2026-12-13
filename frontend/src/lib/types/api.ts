@@ -3,6 +3,8 @@ export interface NotebookResponse {
   name: string
   description: string
   archived: boolean
+  course?: string | null
+  lesson_date?: string | null
   created: string
   updated: string
   source_count: number
@@ -75,12 +77,16 @@ export interface Capabilities {
 export interface CreateNotebookRequest {
   name: string
   description?: string
+  course?: string
+  lesson_date?: string
 }
 
 export interface UpdateNotebookRequest {
   name?: string
   description?: string
   archived?: boolean
+  course?: string
+  lesson_date?: string
 }
 
 export interface NotebookDeletePreview {

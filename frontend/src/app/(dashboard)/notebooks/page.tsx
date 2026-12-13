@@ -4,9 +4,10 @@ import { useMemo, useState } from 'react'
 
 import { AppShell } from '@/components/layout/AppShell'
 import { NotebookList } from './components/NotebookList'
+import { DateOverview } from './components/DateOverview'
 import { RecentlyViewed } from './components/RecentlyViewed'
 import { Button } from '@/components/ui/button'
-import { Plus, RefreshCw, LayoutGrid, List } from 'lucide-react'
+import { Plus, RefreshCw, LayoutGrid, List, CalendarDays } from 'lucide-react'
 import { useNotebooks } from '@/lib/hooks/use-notebooks'
 import { CreateNotebookDialog } from '@/components/notebooks/CreateNotebookDialog'
 import { Input } from '@/components/ui/input'
@@ -84,6 +85,16 @@ export default function NotebooksPage() {
               >
                 <List className="h-4 w-4" />
               </Button>
+              <Button
+                variant={viewMode === 'date' ? 'secondary' : 'ghost'}
+                size="sm"
+                onClick={() => setViewMode('date')}
+                aria-label={t('notebooks.dateView')}
+                aria-pressed={viewMode === 'date'}
+                title={t('notebooks.dateView')}
+              >
+                <CalendarDays className="h-4 w-4" />
+              </Button>
             </div>
             <Input
               id="notebook-search"
@@ -103,17 +114,21 @@ export default function NotebooksPage() {
         </div>
         
         <div className="space-y-8">
-          {!isSearching && <RecentlyViewed />}
+          {!isSearching && viewMode !== 'date' && <RecentlyViewed />}
 
-          <NotebookList 
-            notebooks={filteredActive} 
-            isLoading={isLoading}
-            title={t('notebooks.activeNotebooks')}
-            emptyTitle={isSearching ? t('common.noMatches') : undefined}
-            emptyDescription={isSearching ? t('common.tryDifferentSearch') : undefined}
-            onAction={!isSearching ? () => setCreateDialogOpen(true) : undefined}
-            actionLabel={!isSearching ? t('notebooks.newNotebook') : undefined}
-          />
+          {viewMode === 'date' ? (
+            <DateOverview notebooks={filteredActive} isLoading={isLoading} />
+          ) : (
+            <NotebookList 
+              notebooks={filteredActive} 
+              isLoading={isLoading}
+              title={t('notebooks.activeNotebooks')}
+              emptyTitle={isSearching ? t('common.noMatches') : undefined}
+              emptyDescription={isSearching ? t('common.tryDifferentSearch') : undefined}
+              onAction={!isSearching ? () => setCreateDialogOpen(true) : undefined}
+              actionLabel={!isSearching ? t('notebooks.newNotebook') : undefined}
+            />
+          )}
           
           {hasArchived && (
             <NotebookList 

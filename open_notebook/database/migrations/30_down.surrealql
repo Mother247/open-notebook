@@ -1,0 +1,5 @@
+-- Migration 30 rollback
+
+REMOVE FIELD IF EXISTS course ON TABLE notebook;
+REMOVE FIELD IF EXISTS lesson_date ON TABLE notebook;
+UPDATE notebook UNSET course, lesson_date;

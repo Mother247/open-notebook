@@ -108,6 +108,8 @@ async def get_notebooks(
                 name=nb.get("name", ""),
                 description=nb.get("description", ""),
                 archived=nb.get("archived", False),
+                course=nb.get("course"),
+                lesson_date=nb.get("lesson_date"),
                 created=str(nb.get("created", "")),
                 updated=str(nb.get("updated", "")),
                 source_count=nb.get("source_count", 0),
@@ -133,6 +135,8 @@ async def create_notebook(notebook: NotebookCreate):
         new_notebook = Notebook(
             name=notebook.name,
             description=notebook.description,
+            course=notebook.course,
+            lesson_date=notebook.lesson_date,
         )
         await new_notebook.save()
 
@@ -141,6 +145,8 @@ async def create_notebook(notebook: NotebookCreate):
             name=new_notebook.name,
             description=new_notebook.description,
             archived=new_notebook.archived or False,
+            course=new_notebook.course,
+            lesson_date=new_notebook.lesson_date,
             created=str(new_notebook.created),
             updated=str(new_notebook.updated),
             source_count=0,  # New notebook has no sources
@@ -288,6 +294,8 @@ async def get_notebook(notebook_id: str):
             name=nb.get("name", ""),
             description=nb.get("description", ""),
             archived=nb.get("archived", False),
+            course=nb.get("course"),
+            lesson_date=nb.get("lesson_date"),
             created=str(nb.get("created", "")),
             updated=str(nb.get("updated", "")),
             source_count=nb.get("source_count", 0),
@@ -319,6 +327,11 @@ async def update_notebook(notebook_id: str, notebook_update: NotebookUpdate):
             notebook.description = notebook_update.description or ""
         if notebook_update.archived is not None:
             notebook.archived = notebook_update.archived
+        # Same rule as description: sending "" or null clears the value.
+        if "course" in notebook_update.model_fields_set:
+            notebook.course = notebook_update.course
+        if "lesson_date" in notebook_update.model_fields_set:
+            notebook.lesson_date = notebook_update.lesson_date
 
         await notebook.save()
 
@@ -338,6 +351,8 @@ async def update_notebook(notebook_id: str, notebook_update: NotebookUpdate):
                 name=nb.get("name", ""),
                 description=nb.get("description", ""),
                 archived=nb.get("archived", False),
+                course=nb.get("course"),
+                lesson_date=nb.get("lesson_date"),
                 created=str(nb.get("created", "")),
                 updated=str(nb.get("updated", "")),
                 source_count=nb.get("source_count", 0),
@@ -350,6 +365,8 @@ async def update_notebook(notebook_id: str, notebook_update: NotebookUpdate):
             name=notebook.name,
             description=notebook.description,
             archived=notebook.archived or False,
+            course=notebook.course,
+            lesson_date=notebook.lesson_date,
             created=str(notebook.created),
             updated=str(notebook.updated),
             source_count=0,

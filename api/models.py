@@ -1,15 +1,41 @@
+from datetime import date
 from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 # Notebook models
-class NotebookCreate(BaseModel):
+def _blank_to_none(value: Optional[str]) -> Optional[str]:
+    return (value.strip() or None) if value is not None else None
+
+
+def _iso_date(value: Optional[str]) -> Optional[str]:
+    value = _blank_to_none(value)
+    if value is None:
+        return None
+    try:
+        parsed = date.fromisoformat(value)
+    except ValueError:
+        parsed = None
+    if parsed is None or parsed.isoformat() != value:
+        raise ValueError("lesson_date must be a date in the format YYYY-MM-DD")
+    return value
+
+
+class NotebookLessonFields(BaseModel):
+    course: Optional[str] = Field(None, description="Course the notebook belongs to")
+    lesson_date: Optional[str] = Field(None, description="Class date (YYYY-MM-DD)")
+
+    _clean_course = field_validator("course")(_blank_to_none)
+    _clean_lesson_date = field_validator("lesson_date")(_iso_date)
+
+
+class NotebookCreate(NotebookLessonFields):
     name: str = Field(..., description="Name of the notebook")
     description: str = Field(default="", description="Description of the notebook")
 
 
-class NotebookUpdate(BaseModel):
+class NotebookUpdate(NotebookLessonFields):
     name: Optional[str] = Field(None, description="Name of the notebook")
     description: Optional[str] = Field(None, description="Description of the notebook")
     archived: Optional[bool] = Field(
@@ -22,6 +48,8 @@ class NotebookResponse(BaseModel):
     name: str
     description: str
     archived: bool
+    course: Optional[str] = None
+    lesson_date: Optional[str] = None
     created: str
     updated: str
     source_count: int

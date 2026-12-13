@@ -23,6 +23,8 @@ import { useTranslation } from '@/lib/hooks/use-translation'
 const createNotebookSchema = z.object({
   name: z.string().min(1, 'Name is required'),
   description: z.string().optional(),
+  course: z.string().optional(),
+  lesson_date: z.string().optional(),
 })
 
 type CreateNotebookFormData = z.infer<typeof createNotebookSchema>
@@ -46,6 +48,8 @@ export function CreateNotebookDialog({ open, onOpenChange }: CreateNotebookDialo
     defaultValues: {
       name: '',
       description: '',
+      course: '',
+      lesson_date: '',
     },
   })
 
@@ -95,6 +99,22 @@ export function CreateNotebookDialog({ open, onOpenChange }: CreateNotebookDialo
               placeholder={t('notebooks.descPlaceholder')}
               rows={4}
             />
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="notebook-course">{t('notebooks.course')}</Label>
+              <Input
+                id="notebook-course"
+                {...register('course')}
+                placeholder={t('notebooks.coursePlaceholder')}
+                autoComplete="off"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="notebook-lesson-date">{t('notebooks.lessonDate')}</Label>
+              <Input id="notebook-lesson-date" type="date" {...register('lesson_date')} />
+            </div>
           </div>
 
           <DialogFooter className="gap-2 sm:gap-0">

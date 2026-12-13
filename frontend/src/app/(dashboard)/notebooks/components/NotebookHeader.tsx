@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { NotebookResponse } from '@/lib/types/api'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
 import { Archive, ArchiveRestore, Trash2 } from 'lucide-react'
 import { useUpdateNotebook } from '@/lib/hooks/use-notebooks'
 import { NotebookDeleteDialog } from './NotebookDeleteDialog'
@@ -38,6 +39,15 @@ export function NotebookHeader({ notebook }: NotebookHeaderProps) {
     await updateNotebook.mutateAsync({
       id: notebook.id,
       data: { description }
+    })
+  }
+
+  const handleUpdateCourse = async (course: string) => {
+    if (course === (notebook.course ?? '')) return
+
+    await updateNotebook.mutateAsync({
+      id: notebook.id,
+      data: { course }
     })
   }
 
@@ -112,6 +122,32 @@ export function NotebookHeader({ notebook }: NotebookHeaderProps) {
             emptyText={t('notebooks.addDescription')}
           />
           
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            <InlineEdit
+              id="notebook-course"
+              name="notebook-course"
+              value={notebook.course || ''}
+              onSave={handleUpdateCourse}
+              className="text-muted-foreground"
+              inputClassName="text-muted-foreground"
+              placeholder={t('notebooks.coursePlaceholder')}
+              emptyText={t('notebooks.coursePlaceholder')}
+            />
+            <Input
+              type="date"
+              aria-label={t('notebooks.lessonDate')}
+              className="w-44"
+              key={notebook.lesson_date ?? ''}
+              defaultValue={notebook.lesson_date ?? ''}
+              onBlur={(event) => {
+                const lesson_date = event.target.value
+                if (lesson_date !== (notebook.lesson_date ?? '')) {
+                  updateNotebook.mutate({ id: notebook.id, data: { lesson_date } })
+                }
+              }}
+            />
+          </div>
+
           <div className="text-xs text-muted-foreground">
             {t('common.created', { time: formatDistanceToNow(new Date(notebook.created), { addSuffix: true, locale: dfLocale }) })} • 
             {t('common.updated', { time: formatDistanceToNow(new Date(notebook.updated), { addSuffix: true, locale: dfLocale }) })}

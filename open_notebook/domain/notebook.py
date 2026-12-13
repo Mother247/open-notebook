@@ -39,6 +39,9 @@ class Notebook(ObjectModel):
     description: str
     archived: Optional[bool] = False
     last_viewed_at: Optional[datetime] = None
+    course: Optional[str] = None
+    lesson_date: Optional[str] = None  # ISO date, "YYYY-MM-DD"
+    nullable_fields: ClassVar[set[str]] = {"course", "lesson_date"}
 
     @field_validator("name")
     @classmethod

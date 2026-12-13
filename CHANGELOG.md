@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Organise notebooks by course and class date.** A notebook can now have a course and a class date, set when it is created or in its header. A new view on the Notebooks page lists active notebooks grouped by course and ordered by date (migration 30)
+
 ### Changed
 - **Docling options follow the document engine.** In Settings → Content Processing, OCR, formulas, image descriptions and the vision endpoint fields are disabled while the document engine is **Simple**, which never uses them, with a hint explaining why. Their saved values are kept (#1651)
 

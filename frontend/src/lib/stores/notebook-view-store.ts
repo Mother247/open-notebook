@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export type NotebookViewMode = 'tile' | 'list'
+export type NotebookViewMode = 'tile' | 'list' | 'date'
 
 interface NotebookViewState {
   viewMode: NotebookViewMode

@@ -1,0 +1,4 @@
+-- Migration 30: course and class date on notebooks, for the date overview
+
+DEFINE FIELD IF NOT EXISTS course ON TABLE notebook TYPE option<string | null>;
+DEFINE FIELD IF NOT EXISTS lesson_date ON TABLE notebook TYPE option<string | null>;
